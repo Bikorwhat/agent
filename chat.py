@@ -4,6 +4,7 @@ from datetime import datetime
 import dateparser
 import gradio as gr
 
+from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 from langchain_community.vectorstores import Chroma
 from langchain_community.document_loaders import DirectoryLoader
@@ -14,7 +15,9 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain.memory import ConversationBufferMemory
 from langchain import hub
 
-os.environ["GOOGLE_API_KEY"] = "AIzaSyBiFj8JfPJmu80TYNbjre7Es0ZWVdN7hzw" 
+
+load_dotenv()
+os.environ["GOOGLE_API_KEY"] =  os.getenv("api")
 
 # Initialize LLM and embeddings
 llm = ChatGoogleGenerativeAI(model="gemini-1.5-flash")
